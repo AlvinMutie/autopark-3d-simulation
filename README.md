@@ -1,5 +1,7 @@
 # AutoPark — Autonomous 3D Parking Simulator
 
+**Live Demo:** https://alvinmutie.github.io/autopark-3d-simulation/
+
 An interactive 3D motion-planning and parking simulator built with **React**, **Vite**, **Three.js (0.188)**, **TSL (`three/tsl` / `three/webgpu`)**, and **React Three Fiber**.
 
 Runs 100% locally in the browser with no backend, external textures, or API keys.

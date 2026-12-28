@@ -75,12 +75,12 @@ export const EGO_START = {
   rotation: Math.PI / 2, // Facing +X along the driving lane
 }
 
-// Perimeter light poles (placed safely outside the driving surface).
+// Perimeter light poles (seated cleanly on the outer concrete apron behind the curb).
 export const LIGHT_POLES = [
-  { id: 'lp-nw', x: -14.2, z: -8.6, rotation: 0 },
-  { id: 'lp-nc', x: 0, z: -8.6, rotation: 0 },
-  { id: 'lp-ne', x: 14.2, z: -8.6, rotation: 0 },
-  { id: 'lp-sw', x: -14.2, z: 8.6, rotation: Math.PI },
-  { id: 'lp-sc', x: 0, z: 8.6, rotation: Math.PI },
-  { id: 'lp-se', x: 14.2, z: 8.6, rotation: Math.PI },
+  { id: 'lp-nw', x: -14.2, z: -9.75, rotation: 0 },
+  { id: 'lp-nc', x: 0, z: -9.75, rotation: 0 },
+  { id: 'lp-ne', x: 14.2, z: -9.75, rotation: 0 },
+  { id: 'lp-sw', x: -14.2, z: 9.75, rotation: Math.PI },
+  { id: 'lp-sc', x: 0, z: 9.75, rotation: Math.PI },
+  { id: 'lp-se', x: 14.2, z: 9.75, rotation: Math.PI },
 ]

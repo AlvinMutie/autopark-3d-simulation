@@ -10,35 +10,54 @@ import {
 function LightPole({ x, z, rotation, isDusk = false }) {
   return (
     <group position={[x, 0, z]} rotation={[0, rotation, 0]}>
+      {/* Concrete pedestal footing */}
       <mesh position={[0, 0.22, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[0.18, 0.22, 0.44, 12]} />
-        <meshStandardMaterial color="#94a3b8" roughness={0.85} />
+        <cylinderGeometry args={[0.17, 0.21, 0.44, 16]} />
+        <meshStandardMaterial color="#94a3b8" roughness={0.86} />
       </mesh>
-      <mesh position={[0, 2.75, 0]} castShadow>
-        <cylinderGeometry args={[0.055, 0.085, 5.1, 12]} />
-        <meshStandardMaterial color="#334155" metalness={0.7} roughness={0.35} />
+      {/* Steel base flange plate */}
+      <mesh position={[0, 0.455, 0]} receiveShadow>
+        <cylinderGeometry args={[0.15, 0.15, 0.035, 16]} />
+        <meshStandardMaterial color="#1e293b" metalness={0.75} roughness={0.32} />
       </mesh>
-      <mesh position={[0, 5.2, 0.55]} castShadow>
-        <boxGeometry args={[0.08, 0.07, 1.1]} />
-        <meshStandardMaterial color="#334155" metalness={0.7} roughness={0.35} />
+      {/* Tapered pole shaft */}
+      <mesh position={[0, 2.86, 0]} castShadow>
+        <cylinderGeometry args={[0.052, 0.082, 4.82, 16]} />
+        <meshStandardMaterial color="#334155" metalness={0.72} roughness={0.34} />
       </mesh>
-      <mesh position={[0, 5.16, 1.0]} castShadow>
-        <boxGeometry args={[0.38, 0.06, 0.52]} />
-        <meshStandardMaterial color="#1e293b" metalness={0.6} roughness={0.3} />
+      {/* Pole top cap */}
+      <mesh position={[0, 5.29, 0]}>
+        <cylinderGeometry args={[0.056, 0.056, 0.05, 16]} />
+        <meshStandardMaterial color="#1e293b" metalness={0.75} roughness={0.3} />
       </mesh>
-      <mesh position={[0, 5.125, 1.0]}>
-        <planeGeometry args={[0.3, 0.42]} />
+      {/* Horizontal bracket arm extending cleanly from shaft */}
+      <mesh position={[0, 5.2, 0.48]} castShadow>
+        <boxGeometry args={[0.075, 0.065, 0.96]} />
+        <meshStandardMaterial color="#334155" metalness={0.72} roughness={0.34} />
+      </mesh>
+      {/* Diagonal support gusset brace */}
+      <mesh position={[0, 5.04, 0.18]} rotation={[Math.PI / 4, 0, 0]}>
+        <boxGeometry args={[0.045, 0.04, 0.36]} />
+        <meshStandardMaterial color="#334155" metalness={0.72} roughness={0.34} />
+      </mesh>
+      {/* Architectural LED luminaire housing */}
+      <mesh position={[0, 5.17, 0.98]} castShadow>
+        <boxGeometry args={[0.38, 0.075, 0.54]} />
+        <meshStandardMaterial color="#1e293b" metalness={0.65} roughness={0.28} />
+      </mesh>
+      {/* Flat recessed downward-facing LED lens diffuser */}
+      <mesh position={[0, 5.128, 0.98]} rotation={[Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[0.3, 0.44]} />
         <meshStandardMaterial
           color="#fefce8"
           emissive="#fde68a"
-          emissiveIntensity={isDusk ? 4.2 : 0.6}
-          side={2}
+          emissiveIntensity={isDusk ? 4.2 : 0.45}
         />
       </mesh>
       {/* Subtle warm light pool on the asphalt at dusk */}
       {isDusk && (
         <pointLight
-          position={[0, 4.9, 1.0]}
+          position={[0, 4.9, 0.98]}
           intensity={14}
           distance={14}
           decay={2}
